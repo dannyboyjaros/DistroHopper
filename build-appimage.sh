@@ -32,6 +32,7 @@ cd "$ROOT"
     --noconfirm --clean --windowed --onedir \
     --name "$NAME" \
     --icon "$DIST/distrohopper.png" \
+    --exclude-module PySide6.QtNetwork \
     --add-data "$ROOT/distrohopper/data:distrohopper/data" \
     --add-data "$ROOT/distrohopper/assets:distrohopper/assets" \
     --paths "$ROOT" \

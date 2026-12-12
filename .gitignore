@@ -11,3 +11,4 @@ dist/
 .DS_Store
 
 .ruff_cache/
+*.spec
