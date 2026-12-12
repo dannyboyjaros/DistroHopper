@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.1
+
+Performance and packaging refinement.
+
+- Dashboard migration-readiness mapping now runs in the background, keeping the
+  UI responsive on large package inventories.
+- Software configs builds a single package index instead of rescanning the full
+  inventory for every config group.
+- AppImage build works from inside a Flatpak by bridging host binutils, and
+  prunes unused Qt QML/Quick/VirtualKeyboard/PDF payloads.
+- AppImage reduced from ~67 MB to ~59 MB; portable tarball reduced from ~72 MB
+  to ~64 MB.
+- Added a `.gitignore` rule for generated PyInstaller spec files.
+
 ## 1.0.0
 
 Production release.

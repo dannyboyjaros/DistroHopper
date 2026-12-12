@@ -50,6 +50,7 @@ class DashboardPage(BasePage):
             "A rolling snapshot of your desktop — ready for the next distribution.",
         )
         self._readiness_cache: dict[str, dict] = {}
+        self._readiness_pending = False
         self._build()
         ctx.systemUpdated.connect(self._on_system)
         ctx.packagesUpdated.connect(lambda _scan: self._refresh_stats())
@@ -359,8 +360,14 @@ class DashboardPage(BasePage):
             return
         cache_key = snapshot.id
         if cache_key in self._readiness_cache:
-            data = self._readiness_cache[cache_key]
-        else:
+            self._render_readiness(self._readiness_cache[cache_key])
+            return
+        if self._readiness_pending:
+            return
+        self._readiness_pending = True
+        self._clear_readiness("Calculating package mapping coverage…")
+
+        def work():
             packages = self.ctx.manager.snapshot_packages(snapshot.id)
             data = {}
             for target_id in READINESS_TARGETS:
@@ -378,7 +385,23 @@ class DashboardPage(BasePage):
                     }
                 except Exception:
                     continue
-            self._readiness_cache[cache_key] = data
+            return snapshot.id, data
+
+        def done(result) -> None:
+            self._readiness_pending = False
+            snapshot_id, data = result
+            self._readiness_cache[snapshot_id] = data
+            latest = self.ctx.manager.latest_snapshot()
+            if latest and latest.id == snapshot_id:
+                self._render_readiness(data)
+
+        def failed(_message: str, _details: str) -> None:
+            self._readiness_pending = False
+            self._clear_readiness("Could not calculate migration readiness.")
+
+        self.main.runner.submit(work, on_done=done, on_error=failed)
+
+    def _render_readiness(self, data: dict) -> None:
         if not data:
             self._clear_readiness("No package inventory in the latest checkpoint.")
             return

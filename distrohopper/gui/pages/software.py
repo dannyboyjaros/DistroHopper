@@ -157,6 +157,7 @@ class SoftwareConfigsPage(BasePage):
         only_selected = self.only_selected.isChecked()
         packages = self.ctx.package_scan.packages if self.ctx.package_scan else []
         pmap = load_package_map()
+        package_index = self._build_package_index(packages, pmap)
         flatpak_packages = {
             package.name: package
             for package in packages
@@ -179,7 +180,7 @@ class SoftwareConfigsPage(BasePage):
                 continue
             if only_selected and not selected:
                 continue
-            installed = self._installed_for(entry, packages, pmap)
+            installed = self._installed_for(entry, package_index)
             installed_text = " · ".join(installed[:3])
             if len(installed) > 3:
                 installed_text += f"  +{len(installed) - 3}"
@@ -322,25 +323,36 @@ class SoftwareConfigsPage(BasePage):
                 return
         self._show_placeholder()
 
-    def _installed_for(self, entry, packages, pmap) -> list[str]:
-        wanted = set(entry.packages)
-        if not wanted:
+    def _build_package_index(self, packages, pmap) -> dict[str, list[str]]:
+        """Index installed packages once instead of rescanning for every group."""
+        index: dict[str, list[str]] = {}
+        for package in packages:
+            display = f"{package.name} {package.version} ({package.manager})"
+            canonical = pmap.canonical_for(package.name, package.manager)
+            keys = {package.name, package.name.lower()}
+            if canonical:
+                keys.add(canonical)
+                keys.add(canonical.lower())
+            for key in keys:
+                bucket = index.setdefault(key, [])
+                if display not in bucket:
+                    bucket.append(display)
+        return index
+
+    def _installed_for(self, entry, package_index: dict[str, list[str]]) -> list[str]:
+        if not entry.packages:
             return []
         found: list[str] = []
-        seen: set[tuple[str, str]] = set()
-        wanted_lower = {name.lower() for name in wanted}
-        for package in packages:
-            canonical = pmap.canonical_for(package.name, package.manager)
-            if (
-                canonical in wanted
-                or package.name in wanted
-                or package.name.lower() in wanted_lower
-            ):
-                key = (package.name, package.manager)
-                if key in seen:
-                    continue
-                seen.add(key)
-                found.append(f"{package.name} {package.version} ({package.manager})")
+        seen: set[str] = set()
+        for wanted in entry.packages:
+            for display in package_index.get(wanted, []):
+                if display not in seen:
+                    seen.add(display)
+                    found.append(display)
+            for display in package_index.get(wanted.lower(), []):
+                if display not in seen:
+                    seen.add(display)
+                    found.append(display)
         return found
 
     # ------------------------------------------------------------------ #

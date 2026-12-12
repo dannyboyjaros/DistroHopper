@@ -14,10 +14,26 @@ if [ ! -x "$BUILD_VENV/bin/python" ]; then
     "$PYTHON" -m venv "$BUILD_VENV"
     "$BUILD_VENV/bin/python" -m pip install --upgrade pip
 fi
-if ! command -v objdump >/dev/null 2>&1; then
-    echo "error: PyInstaller needs objdump on Linux. Install binutils (e.g. 'apt install binutils', 'dnf install binutils', 'pacman -S binutils')." >&2
-    exit 1
-fi
+# PyInstaller needs binutils. When building inside a Flatpak, use the host's
+# tools through flatpak-spawn instead of requiring them in the runtime.
+HOST_TOOL_DIR="$ROOT/build/host-tools"
+mkdir -p "$HOST_TOOL_DIR"
+for tool in objdump objcopy readelf strip; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        if command -v flatpak-spawn >/dev/null 2>&1 && \
+           flatpak-spawn --host sh -c "command -v $tool" >/dev/null 2>&1; then
+            cat > "$HOST_TOOL_DIR/$tool" <<EOF
+#!/bin/sh
+exec flatpak-spawn --host "$tool" "\$@"
+EOF
+            chmod +x "$HOST_TOOL_DIR/$tool"
+            export PATH="$HOST_TOOL_DIR:$PATH"
+        elif [ "$tool" = "objdump" ]; then
+            echo "error: PyInstaller needs objdump. Install binutils or run this build inside a Flatpak with host access." >&2
+            exit 1
+        fi
+    fi
+done
 
 echo "==> Installing build dependencies"
 "$BUILD_VENV/bin/python" -m pip install -q -r "$ROOT/requirements.txt" "pyinstaller>=6.6"
@@ -33,10 +49,37 @@ cd "$ROOT"
     --name "$NAME" \
     --icon "$DIST/distrohopper.png" \
     --exclude-module PySide6.QtNetwork \
+    --exclude-module PySide6.QtQml \
+    --exclude-module PySide6.QtQuick \
+    --exclude-module PySide6.QtQuickWidgets \
+    --exclude-module PySide6.QtQuickControls2 \
+    --exclude-module PySide6.QtPdf \
+    --exclude-module PySide6.QtPdfWidgets \
+    --exclude-module PySide6.QtSql \
+    --exclude-module PySide6.QtTest \
+    --exclude-module PySide6.QtXml \
+    --exclude-module PySide6.QtConcurrent \
+    --exclude-module PySide6.QtPrintSupport \
+    --exclude-module PySide6.QtMultimedia \
+    --exclude-module PySide6.QtMultimediaWidgets \
     --add-data "$ROOT/distrohopper/data:distrohopper/data" \
     --add-data "$ROOT/distrohopper/assets:distrohopper/assets" \
     --paths "$ROOT" \
     "$ROOT/packaging/entrypoint.py"
+
+# Strip Qt payloads that DistroHopper never loads (virtual keyboard, QML/Quick,
+# PDF rendering). This keeps the portable bundle smaller and avoids host-only
+# dependencies such as libgssapi_krb5 being pulled in by QtPdf.
+QTROOT="$DIST/$NAME/_internal/PySide6/Qt"
+if [ -d "$QTROOT" ]; then
+    rm -rf "$QTROOT/qml"
+    rm -f "$QTROOT"/lib/libQt6Qml*.so.6 \
+          "$QTROOT"/lib/libQt6Quick*.so.6 \
+          "$QTROOT"/lib/libQt6VirtualKeyboard*.so.6 \
+          "$QTROOT"/lib/libQt6Pdf*.so.6
+    rm -f "$QTROOT"/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.so \
+          "$QTROOT"/plugins/imageformats/libqpdf.so
+fi
 
 echo "==> Assembling portable folder"
 PORTABLE="$DIST/$NAME-portable"

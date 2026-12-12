@@ -7,6 +7,6 @@ plan that maps installed software onto a different distribution's package
 manager.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __app_name__ = "DistroHopper"
 __app_id__ = "io.github.distrohopper.DistroHopper"
