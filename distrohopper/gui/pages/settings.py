@@ -201,6 +201,16 @@ class SettingsPage(BasePage):
         about_text.setWordWrap(True)
         about_text.setStyleSheet(f"color: {COLORS['text_dim']};")
         about.add(about_text)
+        self.github_link = QLabel(
+            '<a href="https://github.com/dannyboyjaros/DistroHopper" '
+            'style="color: #4cc9f0; text-decoration: none;">'
+            "github.com/dannyboyjaros/DistroHopper</a>"
+        )
+        self.github_link.setOpenExternalLinks(True)
+        self.github_link.setTextFormat(Qt.TextFormat.RichText)
+        self.github_link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        self.github_link.setToolTip("Open the DistroHopper repository on GitHub")
+        about.add(self.github_link)
         grid = KeyValueGrid(columns=2)
         grid.add("Repository", str(self.ctx.repo_root), mono=True)
         grid.add("Settings file", str(paths.settings_path()), mono=True)

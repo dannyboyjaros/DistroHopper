@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Added a clickable GitHub repository link to the About page.
+- Added an **Open GitHub repository** action to the Help menu.
+- About dialog now includes the repository URL.
+
 ## 1.0.1
 
 Performance and packaging refinement.

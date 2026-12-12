@@ -263,6 +263,14 @@ class MainWindow(QMainWindow):
         view_menu.addAction(settings_action)
 
         help_menu = menu.addMenu("Help")
+        github_action = QAction("Open GitHub repository", self)
+        github_action.triggered.connect(
+            lambda: QDesktopServices.openUrl(
+                QUrl("https://github.com/dannyboyjaros/DistroHopper")
+            )
+        )
+        help_menu.addAction(github_action)
+        help_menu.addSeparator()
         about_action = QAction("About DistroHopper", self)
         about_action.triggered.connect(self._about)
         help_menu.addAction(about_action)
@@ -407,6 +415,8 @@ class MainWindow(QMainWindow):
             "Package names are mapped across apt, pacman, dnf, zypper, Portage, XBPS, apk and Nix.</p>"
             f"<p><b>Repository:</b><br>{self.ctx.repo_root}<br>"
             f"<b>Settings:</b><br>{paths.settings_path()}</p>"
+            '<p><a href="https://github.com/dannyboyjaros/DistroHopper">'
+            "github.com/dannyboyjaros/DistroHopper</a></p>"
             "<p>MIT licensed. Review generated migration scripts before running them.</p>",
         )
 
