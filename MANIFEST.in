@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+recursive-include distrohopper/data *.json
+recursive-include distrohopper/assets *
+recursive-include packaging *
+recursive-include docs *.png

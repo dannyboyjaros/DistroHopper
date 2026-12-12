@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=DistroHopper
+GenericName=Desktop Migration
+Comment=Back up your Linux desktop and migrate it to another distribution
+Exec=DistroHopper %F
+Icon=distrohopper
+Terminal=false
+Categories=System;Utility;Settings;PackageManager;
+Keywords=distro;migration;backup;packages;desktop;
+StartupWMClass=DistroHopper
+StartupNotify=true

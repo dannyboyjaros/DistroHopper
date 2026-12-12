@@ -1,0 +1,1194 @@
+{
+  "_comment": "Catalog of desktop, application and shell configuration. Each entry is a backup unit. Paths support ~ and * globs. 'sensitive' entries hold credentials or private keys and are off by default. 'excludes' are matched relative to every path root.",
+  "categories": [
+    "Desktop",
+    "Window manager",
+    "Shell",
+    "Terminal",
+    "Editors & IDEs",
+    "Browsers",
+    "Mail & Chat",
+    "Media & Graphics",
+    "Office",
+    "Development",
+    "Sync & Cloud",
+    "Security",
+    "Fonts & Themes",
+    "System",
+    "Launchers"
+  ],
+  "entries": [
+    {
+      "id": "dconf",
+      "name": "Desktop settings (dconf / GSettings)",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/dconf/user"
+      ],
+      "exporters": [
+        "dconf"
+      ],
+      "packages": [
+        "dconf"
+      ],
+      "recommended": true,
+      "notes": "Binary dconf database plus a readable dconf dump. Restoring the dump ('dconf load /') is the safest cross-desktop path for GNOME-based desktops."
+    },
+    {
+      "id": "kde",
+      "name": "KDE Plasma settings",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/kdeglobals",
+        "~/.config/kglobalshortcutsrc",
+        "~/.config/khotkeysrc",
+        "~/.config/kwinrc",
+        "~/.config/kwinrulesrc",
+        "~/.config/krunnerrc",
+        "~/.config/ksmserverrc",
+        "~/.config/ksplashrc",
+        "~/.config/ktimezonedrc",
+        "~/.config/kaccessrc",
+        "~/.config/kiorc",
+        "~/.config/kwalletrc",
+        "~/.config/plasma-org.kde.plasma.desktop-appletsrc",
+        "~/.config/plasmashellrc",
+        "~/.config/plasmarc",
+        "~/.config/powerdevilrc",
+        "~/.config/kscreenlockerrc",
+        "~/.config/kded5rc",
+        "~/.config/kded6rc",
+        "~/.config/systemsettingsrc",
+        "~/.config/kdeconnect",
+        "~/.config/dolphinrc",
+        "~/.config/katerc",
+        "~/.config/katesyntaxhighlightingrc",
+        "~/.config/konsolerc",
+        "~/.local/share/konsole",
+        "~/.config/spectaclerc",
+        "~/.config/okularrc",
+        "~/.config/gwenviewrc",
+        "~/.config/arkrc"
+      ],
+      "packages": [
+        "plasma-desktop"
+      ],
+      "recommended": true,
+      "notes": "Plasma config is spread across many *rc files. Widget layouts require a matching Plasma major version."
+    },
+    {
+      "id": "gnome",
+      "name": "GNOME Shell configuration",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/gnome-session",
+        "~/.local/share/gnome-shell/extensions",
+        "~/.local/share/gnome-background-properties"
+      ],
+      "packages": [
+        "gnome-shell"
+      ],
+      "recommended": true,
+      "excludes": [
+        "node_modules",
+        "schemas/gschemas.compiled"
+      ],
+      "notes": "Extension settings themselves live in dconf. Extension binaries are reinstalled rather than migrated."
+    },
+    {
+      "id": "xfce",
+      "name": "Xfce settings",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/xfce4",
+        "~/.config/xfce4-session",
+        "~/.local/share/xfce4",
+        "~/.config/Thunar",
+        "~/.config/parole",
+        "~/.config/ristretto"
+      ],
+      "packages": [
+        "xfce4"
+      ],
+      "recommended": true,
+      "notes": "Panel layout is version sensitive (Xfce 4.16 vs 4.18+)."
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon settings",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/cinnamon",
+        "~/.local/share/cinnamon",
+        "~/.cinnamon"
+      ],
+      "packages": [
+        "cinnamon"
+      ],
+      "recommended": true,
+      "notes": "Global settings are in dconf; desklets/applets have their own config."
+    },
+    {
+      "id": "mate",
+      "name": "MATE settings",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/mate",
+        "~/.local/share/mate",
+        "~/.config/dconf"
+      ],
+      "packages": [
+        "mate"
+      ],
+      "recommended": true,
+      "notes": "MATE uses dconf for most settings and a few ~/.config files."
+    },
+    {
+      "id": "lxqt",
+      "name": "LXQt settings",
+      "category": "Desktop",
+      "paths": [
+        "~/.config/lxqt",
+        "~/.config/pcmanfm-qt",
+        "~/.local/share/lxqt"
+      ],
+      "packages": [
+        "lxqt"
+      ],
+      "recommended": true,
+      "notes": "Panel and session configs are plain INI files."
+    },
+    {
+      "id": "i3",
+      "name": "i3 window manager",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/i3",
+        "~/.i3"
+      ],
+      "packages": [
+        "i3"
+      ],
+      "recommended": true,
+      "notes": "Keybindings and workspace layout in ~/.config/i3/config."
+    },
+    {
+      "id": "sway",
+      "name": "Sway",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/sway"
+      ],
+      "packages": [
+        "sway"
+      ],
+      "recommended": true,
+      "notes": "Sway config is usually a superset of i3; input and output names may differ on new hardware."
+    },
+    {
+      "id": "hyprland",
+      "name": "Hyprland",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/hypr",
+        "~/.config/hyprpanel"
+      ],
+      "packages": [
+        "hyprland"
+      ],
+      "recommended": true,
+      "notes": "Monitor rules and GPU-specific variables often need editing after migration."
+    },
+    {
+      "id": "other-wms",
+      "name": "Other window managers",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/bspwm",
+        "~/.config/herbstluftwm",
+        "~/.config/awesome",
+        "~/.config/openbox",
+        "~/.config/fluxbox",
+        "~/.config/qtile",
+        "~/.config/river",
+        "~/.config/dwl",
+        "~/.config/niri",
+        "~/.config/leftwm",
+        "~/.config/spectrwm"
+      ],
+      "recommended": true,
+      "notes": "Desktop-session files and shell scripts are included."
+    },
+    {
+      "id": "waybar",
+      "name": "Waybar",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/waybar"
+      ],
+      "packages": [
+        "waybar"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "polybar",
+      "name": "Polybar",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/polybar"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "rofi",
+      "name": "Rofi",
+      "category": "Launchers",
+      "paths": [
+        "~/.config/rofi"
+      ],
+      "packages": [
+        "rofi"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "wofi",
+      "name": "Wofi / Fuzzel launchers",
+      "category": "Launchers",
+      "paths": [
+        "~/.config/wofi",
+        "~/.config/fuzzel",
+        "~/.config/tofi"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "notifications",
+      "name": "Notification daemons",
+      "category": "Launchers",
+      "paths": [
+        "~/.config/dunst",
+        "~/.config/mako",
+        "~/.config/swaync"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "picom",
+      "name": "Picom compositor",
+      "category": "Window manager",
+      "paths": [
+        "~/.config/picom",
+        "~/.config/compton"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "shell-bash",
+      "name": "Bash",
+      "category": "Shell",
+      "paths": [
+        "~/.bashrc",
+        "~/.bash_profile",
+        "~/.bash_aliases",
+        "~/.bash_logout",
+        "~/.profile",
+        "~/.inputrc"
+      ],
+      "recommended": true,
+      "notes": "Shell startup files are portable. Review distro-specific lines (e.g. /etc/profile.d) after restoring."
+    },
+    {
+      "id": "shell-zsh",
+      "name": "Zsh",
+      "category": "Shell",
+      "paths": [
+        "~/.zshrc",
+        "~/.zshenv",
+        "~/.zprofile",
+        "~/.zlogin",
+        "~/.zsh_aliases",
+        "~/.config/zsh",
+        "~/.oh-my-zsh/custom"
+      ],
+      "recommended": true,
+      "notes": "Oh My Zsh itself is reinstalled; only your custom directory is backed up."
+    },
+    {
+      "id": "shell-fish",
+      "name": "Fish",
+      "category": "Shell",
+      "paths": [
+        "~/.config/fish"
+      ],
+      "packages": [
+        "fish"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "starship",
+      "name": "Starship prompt",
+      "category": "Shell",
+      "paths": [
+        "~/.config/starship.toml"
+      ],
+      "packages": [
+        "starship"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "tmux",
+      "name": "tmux / screen",
+      "category": "Terminal",
+      "paths": [
+        "~/.tmux.conf",
+        "~/.tmux",
+        "~/.config/tmux",
+        "~/.screenrc"
+      ],
+      "packages": [
+        "tmux"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "terminal-alacritty",
+      "name": "Alacritty",
+      "category": "Terminal",
+      "paths": [
+        "~/.config/alacritty"
+      ],
+      "packages": [
+        "alacritty"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "terminal-kitty",
+      "name": "kitty",
+      "category": "Terminal",
+      "paths": [
+        "~/.config/kitty"
+      ],
+      "packages": [
+        "kitty"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "terminal-wezterm",
+      "name": "WezTerm",
+      "category": "Terminal",
+      "paths": [
+        "~/.config/wezterm",
+        "~/.wezterm.lua"
+      ],
+      "packages": [
+        "wezterm"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "terminal-misc",
+      "name": "Other terminal emulators",
+      "category": "Terminal",
+      "paths": [
+        "~/.config/foot",
+        "~/.config/termite",
+        "~/.Xresources",
+        "~/.Xdefaults",
+        "~/.config/urxvt"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "editors-vim",
+      "name": "Vim",
+      "category": "Editors & IDEs",
+      "paths": [
+        "~/.vimrc",
+        "~/.vim",
+        "~/.gvimrc",
+        "~/.config/vim"
+      ],
+      "packages": [
+        "vim"
+      ],
+      "recommended": true,
+      "excludes": [
+        "plugged/**/doc/tags",
+        "**/.*.swp"
+      ]
+    },
+    {
+      "id": "editors-neovim",
+      "name": "Neovim",
+      "category": "Editors & IDEs",
+      "paths": [
+        "~/.config/nvim",
+        "~/.local/share/nvim/site",
+        "~/.local/share/nvim/lazy-lock.json"
+      ],
+      "packages": [
+        "neovim"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/.git",
+        "**/lazy/**",
+        "**/pack/**",
+        "**/plugin/**"
+      ],
+      "notes": "Config is backed up, plugin payload is not. Re-run your plugin manager after migration."
+    },
+    {
+      "id": "editors-emacs",
+      "name": "GNU Emacs",
+      "category": "Editors & IDEs",
+      "paths": [
+        "~/.emacs",
+        "~/.emacs.d/init.el",
+        "~/.emacs.d/early-init.el",
+        "~/.config/emacs",
+        "~/.emacs.d/straight/versions",
+        "~/.config/doom"
+      ],
+      "packages": [
+        "emacs"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/elpa/**",
+        "**/.git/**"
+      ],
+      "notes": "Emacs packages are reinstalled from your package manager; only config and lockfiles are included."
+    },
+    {
+      "id": "editors-vscode",
+      "name": "Visual Studio Code / VSCodium",
+      "category": "Editors & IDEs",
+      "paths": [
+        "~/.config/Code/User",
+        "~/.config/Code/User/snippets",
+        "~/.config/VSCodium/User",
+        "~/.config/Code - OSS/User"
+      ],
+      "packages": [
+        "vscode",
+        "vscodium"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/workspaceStorage/**",
+        "**/globalStorage/**",
+        "**/Cache/**",
+        "**/CachedData/**"
+      ],
+      "notes": "settings.json, keybindings.json and snippets are included. Extensions are reinstalled via 'code --list-extensions'."
+    },
+    {
+      "id": "editors-jetbrains",
+      "name": "JetBrains IDEs",
+      "category": "Editors & IDEs",
+      "paths": [
+        "~/.config/JetBrains",
+        "~/.local/share/JetBrains"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/caches/**",
+        "**/index/**",
+        "**/log/**",
+        "**/tmp/**"
+      ],
+      "notes": "Settings and plugins metadata are included; caches are skipped."
+    },
+    {
+      "id": "editors-sublime",
+      "name": "Sublime Text",
+      "category": "Editors & IDEs",
+      "paths": [
+        "~/.config/sublime-text",
+        "~/.config/sublime-text-3"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/Cache/**",
+        "**/Index/**"
+      ]
+    },
+    {
+      "id": "browser-firefox",
+      "name": "Firefox profiles",
+      "category": "Browsers",
+      "paths": [
+        "~/.mozilla/firefox",
+        "~/.mozilla/firefox-*"
+      ],
+      "packages": [
+        "firefox"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/Cache/**",
+        "**/cache2/**",
+        "**/startupCache/**",
+        "**/shader-cache/**",
+        "**/storage/default/**"
+      ],
+      "notes": "Contains cookies, history and saved logins. Prefer Firefox Sync, or restore only prefs/bookmarks."
+    },
+    {
+      "id": "browser-chromium",
+      "name": "Chromium / Chrome profiles",
+      "category": "Browsers",
+      "paths": [
+        "~/.config/chromium",
+        "~/.config/google-chrome",
+        "~/.config/google-chrome-beta"
+      ],
+      "packages": [
+        "chromium",
+        "google-chrome"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/Cache/**",
+        "**/Code Cache/**",
+        "**/GPUCache/**",
+        "**/Service Worker/**",
+        "**/CacheStorage/**",
+        "**/ShaderCache/**",
+        "**/GrShaderCache/**",
+        "**/Crashpad/**"
+      ],
+      "notes": "Contains cookies, passwords and sessions. Chromium restricts copying profiles between machines in some versions."
+    },
+    {
+      "id": "browser-other",
+      "name": "Other browsers",
+      "category": "Browsers",
+      "paths": [
+        "~/.config/BraveSoftware",
+        "~/.config/microsoft-edge",
+        "~/.config/vivaldi",
+        "~/.config/opera",
+        "~/.librewolf",
+        "~/.config/qutebrowser"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/Cache/**",
+        "**/Code Cache/**",
+        "**/GPUCache/**",
+        "**/Service Worker/**"
+      ]
+    },
+    {
+      "id": "mail-thunderbird",
+      "name": "Thunderbird profiles",
+      "category": "Mail & Chat",
+      "paths": [
+        "~/.thunderbird"
+      ],
+      "packages": [
+        "thunderbird"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/cache2/**",
+        "**/startupCache/**",
+        "**/shader-cache/**",
+        "**/datareporting/**"
+      ],
+      "notes": "Local mail stores can be very large. Account passwords are in the login keyring, not here."
+    },
+    {
+      "id": "chat-discord",
+      "name": "Discord",
+      "category": "Mail & Chat",
+      "paths": [
+        "~/.config/discord",
+        "~/.config/discordcanary"
+      ],
+      "packages": [
+        "discord"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/Cache/**",
+        "**/Code Cache/**",
+        "**/GPUCache/**",
+        "**/logs/**"
+      ]
+    },
+    {
+      "id": "chat-telegram",
+      "name": "Telegram Desktop",
+      "category": "Mail & Chat",
+      "paths": [
+        "~/.local/share/TelegramDesktop",
+        "~/.config/TelegramDesktop"
+      ],
+      "packages": [
+        "telegram-desktop"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/cache/**",
+        "**/user_data/cache/**"
+      ],
+      "notes": "Contains session keys. Log in again on the target machine instead of copying sessions."
+    },
+    {
+      "id": "chat-signal",
+      "name": "Signal Desktop",
+      "category": "Mail & Chat",
+      "paths": [
+        "~/.config/Signal",
+        "~/.var/app/org.signal.Signal"
+      ],
+      "packages": [
+        "signal-desktop"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/Cache/**",
+        "**/GPUCache/**",
+        "**/logs/**"
+      ]
+    },
+    {
+      "id": "chat-other",
+      "name": "Slack / Element / Zoom",
+      "category": "Mail & Chat",
+      "paths": [
+        "~/.config/Slack",
+        "~/.config/Element",
+        "~/.config/zoomus",
+        "~/.config/teams-for-linux",
+        "~/.config/Mattermost"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "excludes": [
+        "**/Cache/**",
+        "**/GPUCache/**",
+        "**/Code Cache/**",
+        "**/logs/**"
+      ]
+    },
+    {
+      "id": "media-mpv",
+      "name": "mpv",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/mpv"
+      ],
+      "packages": [
+        "mpv"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "media-vlc",
+      "name": "VLC",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/vlc",
+        "~/.local/share/vlc"
+      ],
+      "packages": [
+        "vlc"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "media-obs",
+      "name": "OBS Studio",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/obs-studio"
+      ],
+      "packages": [
+        "obs-studio"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/logs/**",
+        "**/crashes/**"
+      ],
+      "notes": "Scene collections and profiles are portable; capture device names must be re-selected."
+    },
+    {
+      "id": "media-gimp",
+      "name": "GIMP",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/GIMP",
+        "~/.gimp-2.10",
+        "~/.local/share/GIMP"
+      ],
+      "packages": [
+        "gimp"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cache/**",
+        "**/tmp/**",
+        "**/backups/**"
+      ],
+      "notes": "Brushes and plugins may need reinstalling; settings and scripts are included."
+    },
+    {
+      "id": "media-inkscape",
+      "name": "Inkscape",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/inkscape",
+        "~/.local/share/inkscape"
+      ],
+      "packages": [
+        "inkscape"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cache/**",
+        "**/tmp/**"
+      ]
+    },
+    {
+      "id": "media-krita",
+      "name": "Krita",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/kritarc",
+        "~/.local/share/krita",
+        "~/.config/kritadisplayrc"
+      ],
+      "packages": [
+        "krita"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cache/**",
+        "**/tmp/**",
+        "**/preview/**"
+      ],
+      "notes": "Brushes and bundles can be very large; resource caches are skipped."
+    },
+    {
+      "id": "media-blender",
+      "name": "Blender",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/blender"
+      ],
+      "packages": [
+        "blender"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cache/**",
+        "**/tmp/**"
+      ],
+      "notes": "Add-ons and startup files are included; Blender version-specific config directories are kept side by side."
+    },
+    {
+      "id": "media-kdenlive",
+      "name": "Kdenlive",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/kdenliverc",
+        "~/.local/share/kdenlive"
+      ],
+      "packages": [
+        "kdenlive"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "media-audio",
+      "name": "Audacity / Ardour",
+      "category": "Media & Graphics",
+      "paths": [
+        "~/.config/audacity",
+        "~/.audacity-data",
+        "~/.config/ardour*",
+        "~/.local/share/ardour*"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "office-libreoffice",
+      "name": "LibreOffice",
+      "category": "Office",
+      "paths": [
+        "~/.config/libreoffice"
+      ],
+      "packages": [
+        "libreoffice"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cache/**",
+        "**/backup/**"
+      ],
+      "notes": "Restores dictionaries, templates and user profile. Fonts may need to be installed separately."
+    },
+    {
+      "id": "office-calibre",
+      "name": "Calibre",
+      "category": "Office",
+      "paths": [
+        "~/.config/calibre",
+        "~/.calibre"
+      ],
+      "packages": [
+        "calibre"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cache/**",
+        "**/metadata_db_prefs_backup.json"
+      ],
+      "notes": "The Calibre library itself is often huge; add it explicitly under Home Files if wanted."
+    },
+    {
+      "id": "dev-git",
+      "name": "Git",
+      "category": "Development",
+      "paths": [
+        "~/.gitconfig",
+        "~/.config/git",
+        "~/.gitignore_global"
+      ],
+      "packages": [
+        "git"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "dev-ssh",
+      "name": "SSH keys and config",
+      "category": "Security",
+      "paths": [
+        "~/.ssh"
+      ],
+      "packages": [
+        "openssh"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Private keys are highly sensitive. Prefer transferring them encrypted or regenerating keys on the new machine."
+    },
+    {
+      "id": "dev-gpg",
+      "name": "GnuPG keyring",
+      "category": "Security",
+      "paths": [
+        "~/.gnupg"
+      ],
+      "packages": [
+        "gnupg"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Contains private keys. Back up a revocation certificate and your passphrase separately."
+    },
+    {
+      "id": "dev-docker",
+      "name": "Docker / Podman config",
+      "category": "Development",
+      "paths": [
+        "~/.docker",
+        "~/.config/containers",
+        "~/.config/docker"
+      ],
+      "packages": [
+        "docker",
+        "podman"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "May contain registry credentials (config.json). Images and volumes are not included."
+    },
+    {
+      "id": "dev-cloud",
+      "name": "Cloud CLI credentials",
+      "category": "Security",
+      "paths": [
+        "~/.aws",
+        "~/.kube",
+        "~/.config/gcloud",
+        "~/.azure",
+        "~/.config/gh",
+        "~/.config/hub"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Contains access tokens. Transfer encrypted and rotate credentials."
+    },
+    {
+      "id": "dev-language",
+      "name": "Language tool configs",
+      "category": "Development",
+      "paths": [
+        "~/.npmrc",
+        "~/.config/pip",
+        "~/.cargo/config.toml",
+        "~/.cargo/credentials.toml",
+        "~/.rustup/settings.toml",
+        "~/.gemrc",
+        "~/.m2/settings.xml",
+        "~/.gradle/gradle.properties",
+        "~/.config/go",
+        "~/.condarc",
+        "~/.config/uv",
+        "~/.config/ruff"
+      ],
+      "recommended": true,
+      "notes": "Registry tokens may be present in npmrc/cargo credentials; treat as sensitive if you use private registries."
+    },
+    {
+      "id": "dev-databases",
+      "name": "Database clients",
+      "category": "Development",
+      "paths": [
+        "~/.pgpass",
+        "~/.my.cnf",
+        "~/.config/DBeaverData",
+        "~/.dbeaver",
+        "~/.config/dbeaver"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Connection passwords may be stored in client configs."
+    },
+    {
+      "id": "dev-jetbrains-plugins",
+      "name": "IDE plugin lists",
+      "category": "Development",
+      "paths": [
+        "~/.local/share/JetBrains/Toolbox/apps"
+      ],
+      "recommended": false,
+      "notes": "Only useful for inventorying installed IDEs; not migrated by default."
+    },
+    {
+      "id": "sync-syncthing",
+      "name": "Syncthing",
+      "category": "Sync & Cloud",
+      "paths": [
+        "~/.config/syncthing",
+        "~/.local/state/syncthing"
+      ],
+      "packages": [
+        "syncthing"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Contains device IDs and TLS certificates. Better to re-pair the new machine."
+    },
+    {
+      "id": "sync-nextcloud",
+      "name": "Nextcloud / rclone",
+      "category": "Sync & Cloud",
+      "paths": [
+        "~/.config/Nextcloud",
+        "~/.config/rclone",
+        "~/.config/nextcloud"
+      ],
+      "packages": [
+        "nextcloud",
+        "rclone"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "rclone.conf contains remote credentials. Re-authenticate where possible."
+    },
+    {
+      "id": "security-keepass",
+      "name": "KeePassXC / Bitwarden settings",
+      "category": "Security",
+      "paths": [
+        "~/.config/keepassxc",
+        "~/.config/Bitwarden",
+        "~/.config/bitwarden"
+      ],
+      "packages": [
+        "keepassxc",
+        "bitwarden"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Only settings are stored here, not the encrypted databases unless they live in these folders."
+    },
+    {
+      "id": "system-fonts",
+      "name": "User fonts",
+      "category": "Fonts & Themes",
+      "paths": [
+        "~/.local/share/fonts",
+        "~/.fonts",
+        "~/.config/fontconfig"
+      ],
+      "recommended": true,
+      "notes": "Font caches are skipped and rebuilt with fc-cache."
+    },
+    {
+      "id": "system-themes",
+      "name": "Themes and icons",
+      "category": "Fonts & Themes",
+      "paths": [
+        "~/.themes",
+        "~/.icons",
+        "~/.local/share/themes",
+        "~/.local/share/icons"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/icon-theme.cache",
+        "**/.cache/**"
+      ],
+      "notes": "GTK/Qt theme engines must be installed separately on the target distribution."
+    },
+    {
+      "id": "system-wallpapers",
+      "name": "Wallpapers",
+      "category": "Fonts & Themes",
+      "paths": [
+        "~/.local/share/wallpapers",
+        "~/Pictures/Wallpapers",
+        "~/Pictures/wallpapers"
+      ],
+      "recommended": false,
+      "notes": "Can be large. Included only if selected."
+    },
+    {
+      "id": "system-applications",
+      "name": "User desktop entries",
+      "category": "System",
+      "paths": [
+        "~/.local/share/applications",
+        "~/.config/autostart"
+      ],
+      "recommended": true,
+      "notes": "Custom .desktop files and autostart entries. Executable paths may need updating."
+    },
+    {
+      "id": "system-user-dirs",
+      "name": "XDG user dirs & MIME defaults",
+      "category": "System",
+      "paths": [
+        "~/.config/user-dirs.dirs",
+        "~/.config/user-dirs.locale",
+        "~/.config/mimeapps.list"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "system-systemd-user",
+      "name": "systemd user units",
+      "category": "System",
+      "paths": [
+        "~/.config/systemd/user",
+        "~/.local/share/systemd/user"
+      ],
+      "recommended": true,
+      "notes": "Run 'systemctl --user daemon-reload' and re-enable units on the target."
+    },
+    {
+      "id": "system-autostart-scripts",
+      "name": "Autostart scripts",
+      "category": "System",
+      "paths": [
+        "~/.local/bin",
+        "~/.config/autostart",
+        "~/.config/autostart-scripts"
+      ],
+      "recommended": false,
+      "notes": "~/.local/bin may contain private scripts and binaries. Review before restoring."
+    },
+    {
+      "id": "system-audio",
+      "name": "PipeWire / PulseAudio",
+      "category": "System",
+      "paths": [
+        "~/.config/pipewire",
+        "~/.config/wireplumber",
+        "~/.config/pulse",
+        "~/.config/pavucontrol.ini"
+      ],
+      "recommended": true,
+      "excludes": [
+        "**/cookie"
+      ],
+      "notes": "Audio device names and profiles are hardware specific. The PulseAudio cookie is excluded."
+    },
+    {
+      "id": "system-bluetooth",
+      "name": "Bluetooth applet settings",
+      "category": "System",
+      "paths": [
+        "~/.config/blueman"
+      ],
+      "recommended": true,
+      "notes": "Paired device keys live in /var/lib/bluetooth (system, root only) and are not backed up by default."
+    },
+    {
+      "id": "system-printing",
+      "name": "Printing applet settings",
+      "category": "System",
+      "paths": [
+        "~/.config/print-applet"
+      ],
+      "recommended": true,
+      "notes": "CUPS printer queues live in /etc/cups and require root; re-add printers on the target."
+    },
+    {
+      "id": "system-xdg-portal",
+      "name": "XDG desktop portal",
+      "category": "System",
+      "paths": [
+        "~/.config/xdg-desktop-portal"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "system-input",
+      "name": "Input methods & remappers",
+      "category": "System",
+      "paths": [
+        "~/.config/fcitx5",
+        "~/.config/ibus",
+        "~/.config/input-remapper",
+        "~/.config/keyd",
+        "~/.config/kanata",
+        "~/.config/xremap"
+      ],
+      "recommended": true,
+      "notes": "Input device IDs differ across machines; re-select devices after restore."
+    },
+    {
+      "id": "system-keyring",
+      "name": "Login keyring",
+      "category": "Security",
+      "paths": [
+        "~/.local/share/keyrings"
+      ],
+      "sensitive": true,
+      "recommended": false,
+      "notes": "Contains the login keyring that protects saved passwords. Copying it to another machine can break or expose secrets."
+    }
+  ]
+}

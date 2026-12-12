@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distrohopper"
+version = "1.0.0"
+description = "Portable Linux desktop migration and rolling configuration backup"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "DistroHopper contributors"}]
+keywords = ["linux", "distro", "migration", "backup", "desktop", "packages"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Archiving :: Backup",
+    "Topic :: System :: Software Distribution",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.7"]
+dev = ["pytest>=8", "ruff>=0.6", "PySide6>=6.7", "pyinstaller>=6"]
+
+[project.urls]
+Homepage = "https://github.com/distrohopper/distrohopper"
+Documentation = "https://github.com/distrohopper/distrohopper#readme"
+
+[project.scripts]
+distrohopper = "distrohopper.cli:main"
+
+[project.gui-scripts]
+distrohopper-gui = "distrohopper.gui.app:main"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["distrohopper*"]
+
+[tool.setuptools.package-data]
+distrohopper = ["data/*.json", "assets/*"]
